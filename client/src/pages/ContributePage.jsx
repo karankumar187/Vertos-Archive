@@ -40,9 +40,9 @@ export default function UploadPage() {
     const droppedFiles = Array.from(e.dataTransfer.files);
     
     // Filter large files
-    const validFiles = droppedFiles.filter(f => f.size <= 25 * 1024 * 1024);
+    const validFiles = droppedFiles.filter(f => f.size <= 100 * 1024 * 1024);
     if (validFiles.length < droppedFiles.length) {
-      setError("Some files exceeded the 25 MB limit and were skipped.");
+      setError("Some files exceeded the 100 MB limit and were skipped.");
     }
     
     setFiles(prev => {
@@ -186,9 +186,9 @@ export default function UploadPage() {
                     <input ref={fileRef} type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.webp"
                       style={{ display: "none" }} onChange={e => {
                         const selectedFiles = Array.from(e.target.files);
-                        const validFiles = selectedFiles.filter(f => f.size <= 25 * 1024 * 1024);
+                        const validFiles = selectedFiles.filter(f => f.size <= 100 * 1024 * 1024);
                         if (validFiles.length < selectedFiles.length) {
-                          setError("Some files exceeded the 25 MB limit and were skipped.");
+                          setError("Some files exceeded the 100 MB limit and were skipped.");
                         } else {
                           setError("");
                         }
@@ -238,7 +238,7 @@ export default function UploadPage() {
                           Drop your files here, or <span style={{ color: "#c8861a", textDecoration: "underline" }}>browse</span>
                         </p>
                         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.76rem", color: "#9a7845", marginTop: "6px", pointerEvents: "none" }}>
-                          PDF, DOC, PPT, JPG, PNG, WEBP · Max 25 MB per file
+                          PDF, DOC, PPT, JPG, PNG, WEBP · Max 100 MB per file
                         </p>
                       </div>
                     )}

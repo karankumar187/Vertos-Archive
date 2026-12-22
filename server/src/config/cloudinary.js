@@ -75,7 +75,7 @@ const fileFilter = (req, file, cb) => {
 
 const upload = multer({
     storage: multer.memoryStorage(), // Keep file in memory so we can read the buffer
-    limits: { fileSize: 25 * 1024 * 1024 }, // 25 MB
+    limits: { fileSize: 100 * 1024 * 1024 }, // 100 MB
     fileFilter,
 });
 

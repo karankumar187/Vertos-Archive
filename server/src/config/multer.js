@@ -23,7 +23,7 @@ const fileFilter = (req, file, cb) => {
 // Use memoryStorage so file buffers are passed directly to myDrive and text extraction
 const upload = multer({
     storage: multer.memoryStorage(),
-    limits: { fileSize: 25 * 1024 * 1024 }, // 25 MB max
+    limits: { fileSize: 100 * 1024 * 1024 }, // 100 MB max
     fileFilter,
 });
 
